@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = { title: "상담자 소개 | 버블룸 심리상담소" };
@@ -19,7 +20,10 @@ export default function Counselor() {
         <Link className="back" href="/">
           ← 메인으로
         </Link>
-        <h1>여수진 상담사</h1>
+        <div className="profile">
+          <Image src="/images/counselor.jpg" alt="여수진 상담사" width={800} height={1199} priority />
+          <h1>여수진 상담사</h1>
+        </div>
         <div className="blocks">
           {CRED.map((c) => (
             <div className="block" key={c.title}>
