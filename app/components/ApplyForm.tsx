@@ -54,6 +54,15 @@ const EMPTY: Answers = {
   text: {},
 };
 
+// 휴대전화번호에 자동으로 '-'를 넣습니다. (01030307746 → 010-3030-7746)
+function formatTel(v: string) {
+  const d = v.replace(/\D/g, "").slice(0, 11);
+  if (d.length < 4) return d;
+  if (d.length < 8) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  if (d.length === 10 && !d.startsWith("010")) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+  return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+}
+
 function Opts({
   type,
   name,
@@ -290,7 +299,7 @@ export default function ApplyForm() {
             <div className="two">
               <label className="f">
                 연락처 *
-                <input type="tel" id="f-tel" value={a.info.tel} onChange={(e) => setInfo("tel", e.target.value)} autoComplete="tel" inputMode="tel" placeholder="010-1234-5678" />
+                <input type="tel" id="f-tel" value={a.info.tel} onChange={(e) => setInfo("tel", formatTel(e.target.value))} autoComplete="tel" inputMode="tel" placeholder="010-1234-5678" />
               </label>
               <label className="f">
                 이메일
