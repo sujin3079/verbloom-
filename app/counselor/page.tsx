@@ -21,7 +21,7 @@ export default function Counselor() {
           ← 메인으로
         </Link>
         <div className="profile">
-          <Image src="/images/counselor.jpg" alt="여수진 상담사" width={800} height={1199} priority />
+          <Image src="/images/counselor-2026.jpg" alt="여수진 상담사" width={366} height={540} priority />
           <h1>여수진 상담사</h1>
         </div>
         <div className="blocks">
