@@ -4,6 +4,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "상담자 소개 | 버블룸 심리상담소" };
 
+const TAGS = ["우울", "불안", "스트레스", "대인관계", "자아/성격", "성인상담", "청소년상담"];
+
 const CRED = [
   { title: "학력", items: ["숙명여자대학교 교육대학원 상담교육전공 졸업"] },
   {
@@ -27,6 +29,11 @@ export default function Counselor() {
         <div className="profile">
           <Image src="/images/counselor-2026.jpg" alt="여수진 상담사" width={366} height={540} priority />
           <h1>여수진 상담사</h1>
+          <ul className="p-tags">
+            {TAGS.map((t) => (
+              <li key={t}>#{t}</li>
+            ))}
+          </ul>
         </div>
         <div className="blocks">
           {CRED.map((c) => (
